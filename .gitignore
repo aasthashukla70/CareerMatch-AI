@@ -22,3 +22,4 @@ Thumbs.db
 # Resume and generated data (may contain personal information)
 data/raw/
 data/processed/
+data/jobs/jobs.parquet
