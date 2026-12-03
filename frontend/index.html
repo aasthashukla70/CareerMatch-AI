@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CareerMatch AI | Intelligent Career Discovery</title>
+
+    <meta name="description"
+          content="AI-powered job recommendations and skill gap analysis">
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    <script src="/static/script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <header class="navbar">
+
+        <a href="/app" class="brand">
+            <div class="brand-icon">CM</div>
+
+            <div>
+                <span class="brand-name">CareerMatch AI</span>
+                <span class="brand-subtitle">
+                    Intelligent Career Discovery
+                </span>
+            </div>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#analyzer">Resume Analyzer</a>
+            <a href="#how-it-works">How It Works</a>
+        </nav>
+
+        <span class="version-badge">Prototype v1.0</span>
+
+    </header>
+
+
+    <main>
+
+        <!-- Hero Section -->
+
+        <section class="hero" id="home">
+
+            <div class="hero-badge">
+                AI-POWERED CAREER INTELLIGENCE
+            </div>
+
+            <h1>
+                Your Skills.
+                <span>Your Future.</span>
+            </h1>
+
+            <p>
+                Discover career opportunities aligned with your skills,
+                understand your skill gaps, and make informed
+                career decisions with artificial intelligence.
+            </p>
+
+            <a href="#analyzer" class="primary-button">
+                Analyze My Resume
+            </a>
+
+            <div class="hero-stats">
+
+                <div>
+                    <strong>1,167</strong>
+                    <span>Job Records</span>
+                </div>
+
+                <div>
+                    <strong>5</strong>
+                    <span>Career Categories</span>
+                </div>
+
+                <div>
+                    <strong>ML + NLP</strong>
+                    <span>Recommendation Engine</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Resume Upload Section -->
+
+        <section class="section-container" id="analyzer">
+
+            <div class="section-heading">
+                <span class="eyebrow">RESUME INTELLIGENCE</span>
+
+                <h2>Analyze Your Resume</h2>
+
+                <p>
+                    Upload your resume to discover personalized
+                    job recommendations and identify skill gaps.
+                </p>
+            </div>
+
+            <form id="resume-form" class="upload-card">
+
+                <label for="resume-file" class="upload-zone"
+                       id="drop-zone">
+
+                    <svg class="upload-icon"
+                         width="56"
+                         height="56"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.5">
+
+                        <path d="M12 16V4"/>
+                        <path d="m7 9 5-5 5 5"/>
+                        <path d="M4 16v4h16v-4"/>
+
+                    </svg>
+
+                    <h3>Upload your resume</h3>
+
+                    <p>Drag and drop or click to browse</p>
+
+                    <span class="file-requirements">
+                        PDF only · Maximum 5 MB
+                    </span>
+
+                    <input type="file"
+                           id="resume-file"
+                           name="file"
+                           accept=".pdf,application/pdf"
+                           required>
+
+                </label>
+
+                <div id="selected-file"
+                     class="selected-file"
+                     hidden>
+                </div>
+
+                <div class="form-controls">
+
+                    <div class="form-group">
+
+                        <label for="top-n">
+                            Number of recommendations
+                        </label>
+
+                        <select id="top-n" name="top_n">
+                            <option value="5">5 Jobs</option>
+                            <option value="10" selected>10 Jobs</option>
+                            <option value="15">15 Jobs</option>
+                            <option value="20">20 Jobs</option>
+                        </select>
+
+                    </div>
+
+                    <button type="submit"
+                            id="analyze-button"
+                            class="primary-button">
+
+                        Analyze Resume
+
+                    </button>
+
+                </div>
+
+                <div id="error-message"
+                     class="error-message"
+                     role="alert"
+                     hidden>
+                </div>
+
+            </form>
+
+
+            <!-- Loading State -->
+
+            <div id="loading-section"
+                 class="loading-card"
+                 role="status"
+                 hidden>
+
+                <div class="spinner"></div>
+
+                <h3>Analyzing your resume...</h3>
+
+                <p>
+                    Extracting skills, comparing job descriptions,
+                    and generating personalized recommendations.
+                </p>
+
+            </div>
+
+
+            <!-- Analysis Results -->
+
+            <section id="results-section" hidden>
+
+                <div class="section-heading results-heading">
+
+                    <span class="eyebrow">
+                        PERSONALIZED CAREER INSIGHTS
+                    </span>
+
+                    <h2>Your Analysis Results</h2>
+
+                    <p>
+                        Career opportunities ranked using
+                        our hybrid recommendation engine.
+                    </p>
+
+                </div>
+
+
+                <!-- Summary Statistics -->
+
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <span>Jobs Analyzed</span>
+                        <strong id="jobs-count">0</strong>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>Skills Detected</span>
+                        <strong id="skills-count">0</strong>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>Recommendations</span>
+                        <strong id="recommendations-count">0</strong>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>Highest Match Score</span>
+                        <strong id="best-match">0%</strong>
+                    </article>
+
+                </div>
+
+
+                <!-- Candidate Profile -->
+
+                <div class="profile-card">
+
+                    <h3>Your Professional Profile</h3>
+
+                    <div class="profile-section">
+
+                        <h4>Extracted Skills</h4>
+
+                        <div id="extracted-skills"
+                             class="skill-tags">
+                        </div>
+
+                    </div>
+
+                    <div class="profile-grid">
+
+                        <div class="profile-section">
+
+                            <h4>Education</h4>
+
+                            <div id="education-list"></div>
+
+                        </div>
+
+                        <div class="profile-section">
+
+                            <h4>Experience</h4>
+
+                            <div id="experience-list"></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Job Recommendations -->
+
+                <div class="recommendations-heading">
+
+                    <h2>Recommended Job Opportunities</h2>
+
+                    <p>
+                        Ranked by textual similarity and
+                        detected skill compatibility.
+                    </p>
+
+                </div>
+
+                <div id="job-results"
+                     class="job-results">
+                </div>
+
+                <p class="disclaimer">
+                    Match scores represent algorithmic compatibility,
+                    not hiring probabilities. Missing skills are skills
+                    not detected in your resume. Recommendations do not
+                    currently account for career seniority.
+                </p>
+
+            </section>
+
+        </section>
+
+
+        <!-- How It Works -->
+
+        <section id="how-it-works" class="workflow-section">
+
+            <div class="section-heading">
+
+                <span class="eyebrow">OUR TECHNOLOGY</span>
+
+                <h2>How CareerMatch AI Works</h2>
+
+                <p>
+                    From an unstructured resume to actionable
+                    career insights.
+                </p>
+
+            </div>
+
+            <div class="workflow-grid">
+
+                <article class="workflow-card">
+
+                    <span class="step-number">01</span>
+
+                    <h3>Resume Processing</h3>
+
+                    <p>
+                        Extracts and cleans text from PDF resumes
+                        using natural language processing techniques.
+                    </p>
+
+                </article>
+
+                <article class="workflow-card">
+
+                    <span class="step-number">02</span>
+
+                    <h3>Profile Extraction</h3>
+
+                    <p>
+                        Identifies technical skills, education,
+                        and professional experience.
+                    </p>
+
+                </article>
+
+                <article class="workflow-card">
+
+                    <span class="step-number">03</span>
+
+                    <h3>Intelligent Matching</h3>
+
+                    <p>
+                        Uses TF-IDF vectorization, cosine similarity,
+                        and skill matching to rank job opportunities.
+                    </p>
+
+                </article>
+
+                <article class="workflow-card">
+
+                    <span class="step-number">04</span>
+
+                    <h3>Skill Gap Analysis</h3>
+
+                    <p>
+                        Identifies skills required by recommended
+                        jobs that were not detected in your resume.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        <div>
+            <strong>CareerMatch AI</strong>
+
+            <p>Job Recommendation & Skill Gap Analyzer</p>
+        </div>
+
+        <div>
+            Academic Engineering Project · 2026
+        </div>
+
+        <div class="footer-tech">
+            Python · FastAPI · NLP · Scikit-learn
+        </div>
+
+    </footer>
+
+</body>
+</html>
